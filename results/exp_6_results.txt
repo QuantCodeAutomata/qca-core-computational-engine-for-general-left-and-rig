@@ -1,0 +1,82 @@
+========================================================================
+EXPERIMENT 6 — Convex Level Sets under Mixtures
+========================================================================
+
+[Lambda = constant 1/2]  (no breakpoints, trivially CxLS)
+
+  F=Uniform(0,1), G=DiracCDF(1/2)
+    Q^-(F)=1, Q^+(F)=1
+    Q^-(G)=1/2, Q^+(G)=1/2
+    Q^-(t=1/3*F+(1-t)*G)=1/2  CxLS_left=✗
+    Q^-(t=1/2*F+(1-t)*G)=1/2  CxLS_left=✗
+    Q^-(t=2/3*F+(1-t)*G)=1/2  CxLS_left=✗
+    Q^+(t=1/3*F+(1-t)*G)=1/2  CxLS_right=✗
+    Q^+(t=1/2*F+(1-t)*G)=1/2  CxLS_right=✗
+    Q^+(t=2/3*F+(1-t)*G)=1/2  CxLS_right=✗
+    D=[], CxLS_cond_left=True, CxLS_cond_right=True
+    => CxLS_Q^- holds: False,  CxLS_Q^+ holds: False
+
+
+[Lambda = step-down 0.7->0.3]  (right-lsc, CxLS expected)
+
+  F=DiracCDF(0), G=DiracCDF(0)
+    Q^-(F)=0, Q^+(F)=0
+    Q^-(G)=0, Q^+(G)=0
+    Q^-(t=1/3*F+(1-t)*G)=0  CxLS_left=✓
+    Q^-(t=1/2*F+(1-t)*G)=0  CxLS_left=✓
+    Q^-(t=2/3*F+(1-t)*G)=0  CxLS_left=✓
+    Q^+(t=1/3*F+(1-t)*G)=0  CxLS_right=✓
+    Q^+(t=1/2*F+(1-t)*G)=0  CxLS_right=✓
+    Q^+(t=2/3*F+(1-t)*G)=0  CxLS_right=✓
+    D=[], CxLS_cond_left=True, CxLS_cond_right=False
+    => CxLS_Q^- holds: True,  CxLS_Q^+ holds: True
+
+
+[Lambda = step-up 1/4 -> 3/4 at 0]  (right-lsc)
+
+  D=[], CxLS_cond_left=True, CxLS_cond_right=False
+  is_right_lsc=True
+  F=DiracCDF(0): Q^-=0, Q^+=0
+  G=Discrete(0:3/4, 1:1/4): Q^-=0, Q^+=1
+  F=DiracCDF(0), G=Discrete(0:3/4,1:1/4)
+    Q^-(F)=0, Q^+(F)=0
+    Q^-(G)=0, Q^+(G)=1
+    Q^-(t=1/3*F+(1-t)*G)=0  CxLS_left=✓
+    Q^-(t=1/2*F+(1-t)*G)=0  CxLS_left=✓
+    Q^-(t=2/3*F+(1-t)*G)=0  CxLS_left=✓
+    Q^+(t=1/3*F+(1-t)*G)=0  CxLS_right=✓
+    Q^+(t=1/2*F+(1-t)*G)=0  CxLS_right=✓
+    Q^+(t=2/3*F+(1-t)*G)=0  CxLS_right=✓
+    D=[], CxLS_cond_left=True, CxLS_cond_right=False
+    => CxLS_Q^- holds: True,  CxLS_Q^+ holds: True
+
+
+[Lambda = 1/2 -> 3/4 at 0]  (right-lsc, non-monotone)
+
+  D=[], CxLS_cond_left=True, CxLS_cond_right=False
+  F=Uniform(0,1): Q^-=1, Q^+=1
+  G=DiracCDF(3/4): Q^-=3/4, Q^+=3/4
+  (Q^+ values differ: 1 vs 3/4; skipping)
+
+
+[Lambda = 3/4 dropping to 1/4 at 0]  (non-right-lsc)
+
+  is_right_lsc=False
+  D=[Fraction(0, 1)], CxLS_cond_left=True, CxLS_cond_right=True
+  F=ShiftedBernoulli(0,1/2): Q^-=0, Q^+=0
+  G=DiracCDF(1): Q^-=1, Q^+=1
+  Q^- values differ (0 vs 1); using different G.
+  G=ShiftedBernoulli(0,3/4): Q^-=0, Q^+=1
+  Q^-(t=1/3*F+(1-t)*G)=0  CxLS_left=✓
+  Q^-(t=1/2*F+(1-t)*G)=0  CxLS_left=✓
+  Q^-(t=2/3*F+(1-t)*G)=0  CxLS_left=✓
+  => CxLS_Q^- holds: True
+
+[Summary] D and CxLS condition flags for all tested Lambdas
+  Lambda                       rlsc                     D    CxLS_Q-_cond    CxLS_Q+_cond
+  ---------------------------------------------------------------------------------------
+  constant_1/2                 True                    []            True            True
+  step_down 0.7->0.3           True                    []            True           False
+  step_up 1/4->3/4             True                    []            True           False
+  step_up 1/2->3/4             True                    []            True           False
+  drop 3/4->1/4               False                 ['0']            True            True

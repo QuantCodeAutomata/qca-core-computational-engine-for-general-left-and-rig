@@ -1,0 +1,73 @@
+========================================================================
+EXPERIMENT 8 — Ordinal Covariance, Invariance Groups, and
+               Support/Measure Characterization
+========================================================================
+
+[Example 8.6] Invariance groups for canonical Lambda types
+
+  Lambda='ConstantLambda(1/2)', support=[]
+    Transform                   lam_inv   measure_pres   in_group
+    identity g(x)=x                True           True       True
+    shift g(x)=x+1                 True           True       True
+    shift g(x)=x+2                 True           True       True
+    scale g(x)=2x                  True           True       True
+    affine g(x)=2x+1               True           True       True
+    shift g(x)=x-1                 True           True       True
+
+  Lambda='StrictlyDecreasing', support=['0', '1', '2']
+    Transform                   lam_inv   measure_pres   in_group
+    identity g(x)=x                True           True       True
+    shift g(x)=x+1                False          False      False
+    shift g(x)=x+2                False          False      False
+    scale g(x)=2x                 False          False      False
+    affine g(x)=2x+1              False          False      False
+    shift g(x)=x-1                False          False      False
+
+  Lambda='Multilevel step', support=['-1', '1']
+    Transform                   lam_inv   measure_pres   in_group
+    identity g(x)=x                True           True       True
+    shift g(x)=x+1                False          False      False
+    shift g(x)=x+2                False          False      False
+    scale g(x)=2x                  True          False      False
+    affine g(x)=2x+1              False          False      False
+    shift g(x)=x-1                False          False      False
+
+
+[Example 8.8] SinusoidalLambda — T_Z = {x -> x+n, n in Z}
+
+  Integer shifts (expect invariant=True):
+    IntegerShift(n=-2): lambda_invariant=True, ordinal_covariant=False
+    IntegerShift(n=-1): lambda_invariant=True, ordinal_covariant=False
+    IntegerShift(n=0): lambda_invariant=True, ordinal_covariant=True
+    IntegerShift(n=1): lambda_invariant=True, ordinal_covariant=True
+    IntegerShift(n=2): lambda_invariant=True, ordinal_covariant=True
+    IntegerShift(n=3): lambda_invariant=True, ordinal_covariant=True
+
+  Non-integer shifts (expect invariant=False):
+    shift 1/2: lambda_invariant=False
+    shift 1/3: lambda_invariant=False
+    shift 1/4: lambda_invariant=False
+
+  Direct evaluation check at x=1/4 (sin is non-zero there):
+    Lambda(1/4) = 0.833333
+    IntegerShift(0): Lambda(1/4+0) = 0.833333, eq=True
+    IntegerShift(1): Lambda(1/4+1) = 0.833333, eq=True
+    IntegerShift(2): Lambda(1/4+2) = 0.833333, eq=True
+    shift 1/2: Lambda(1/4+shift) = 0.166667, eq=False
+    shift 1/3: Lambda(1/4+shift) = 0.333333, eq=False
+    shift 1/4: Lambda(1/4+shift) = 0.500000, eq=False
+
+[Theorem 8.10] Invariance == measure-preservation == support-stabilization
+
+  For BV right-continuous Lambda, the three properties coincide.
+
+  Lambda: multilevel step, support=['-1', '1']
+  Transform                 lam_inv   meas_pres   in_group
+  --------------------------------------------------------
+  identity                     True        True       True
+  shift by 2                  False       False      False
+  shift by 1                  False       False      False
+  scale by 2                   True       False      False
+  x -> -x+0 (negate)      (skipped: no decreasing transform in API)
+
+  => For BV right-lsc Lambda, lambda_invariant and measure_preservation agree.

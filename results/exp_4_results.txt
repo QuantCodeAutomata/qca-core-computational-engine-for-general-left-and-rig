@@ -1,0 +1,59 @@
+========================================================================
+EXPERIMENT 4 — Aggregation and Closure Properties
+========================================================================
+
+[Proposition 4.1] Aggregation identities
+
+  inf_i Q^+_{Lambda_i}(F)  ==  Q^+_{inf Lambda_i}(F)
+  min_i Q^-_{Lambda_i}(F)  ==  Q^-_{min Lambda_i}(F)
+
+  Family: 'constants {1/4,1/2,3/4}'
+    F=DiracCDF(0): inf-right=True, min-left=True
+    F=DiracCDF(1): inf-right=True, min-left=True
+    F=Bernoulli(0,1/2): inf-right=True, min-left=True
+    F=Uniform(0,1): inf-right=True, min-left=True
+    F=Discrete(-1,0,1): inf-right=True, min-left=True
+
+  Family: 'step_downs'
+    F=DiracCDF(0): inf-right=True, min-left=True
+    F=DiracCDF(1): inf-right=True, min-left=True
+    F=Bernoulli(0,1/2): inf-right=True, min-left=True
+    F=Uniform(0,1): inf-right=True, min-left=True
+    F=Discrete(-1,0,1): inf-right=True, min-left=True
+
+  Family: 'mixed'
+    F=DiracCDF(0): inf-right=True, min-left=True
+    F=DiracCDF(1): inf-right=True, min-left=True
+    F=Bernoulli(0,1/2): inf-right=True, min-left=True
+    F=Uniform(0,1): inf-right=True, min-left=True
+    F=Discrete(-1,0,1): inf-right=True, min-left=True
+
+  => Proposition 4.1 inf-Q^+ holds for all tested: True
+  => Proposition 4.1 min-Q^- holds for all tested: True
+
+[Example 4.2] max{Lambda_1, Lambda_2} can raise the quantile
+
+  F = Uniform(0,1)
+  Lambda_1 : 3/4 for x<=1/4, 1/4 for x>1/4
+  Lambda_2 : 3/4 for x<=3/4, 1/4 for x>3/4
+
+  Q^-_Lambda_1(F)          = 1/4
+  Q^-_Lambda_2(F)          = 3/4
+  Q^-_min(Lambda_1,2)(F)   = 1/4
+  Q^-_max(Lambda_1,2)(F)   = 3/4
+
+  Q^+_Lambda_1(F)          = 1
+  Q^+_Lambda_2(F)          = 3/4
+  Q^+_min(Lambda_1,2)(F)   = 3/4
+  Q^+_max(Lambda_1,2)(F)   = 3/4
+
+  Crossing sets {x: F(x) >= Lambda(x)} on [0,1]:
+    Lambda_1: ['3/8', '1/2', '5/8', '3/4', '7/8', '1']
+    Lambda_2: ['3/4', '7/8', '1']
+    max: ['3/4', '7/8', '1']
+    min: ['3/8', '1/2', '5/8', '3/4', '7/8', '1']
+
+  => max(Lambda_1,Lambda_2) raises Q^- from 1/4 (min of individual) to 3/4
+     This shows max does NOT satisfy the aggregation identity of Prop 4.1.
+
+  Prop 4.1 check: min-left=True, inf-right=True

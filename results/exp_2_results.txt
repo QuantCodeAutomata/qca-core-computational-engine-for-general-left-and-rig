@@ -1,0 +1,97 @@
+========================================================================
+EXPERIMENT 2 — Well-Posedness, Finiteness, Constancy, and Attainment
+========================================================================
+
+[Lemma 2.3] Finiteness of Q^-_Lambda(F)
+  Q^- > -inf for all F  iff  liminf_{x->-inf} Lambda(x) > 0
+  Q^- may be -inf          iff  liminf_{x->-inf} Lambda(x) = 0
+
+  --- Lambdas with liminf > 0 (expect Q^- > -inf always) ---
+    Lambda='ConstantLambda(1/2)' (left_ext=1/2), F=DiracCDF(0): Q^-=0, finite=True
+    Lambda='ConstantLambda(1/2)' (left_ext=1/2), F=DiracCDF(1): Q^-=1, finite=True
+    Lambda='ConstantLambda(1/2)' (left_ext=1/2), F=Bernoulli(0,1/2): Q^-=0, finite=True
+    Lambda='ConstantLambda(1/2)' (left_ext=1/2), F=Uniform(0,1): Q^-=1, finite=True
+    Lambda='step_up 0.3->0.7' (left_ext=3/10), F=DiracCDF(0): Q^-=0, finite=True
+    Lambda='step_up 0.3->0.7' (left_ext=3/10), F=DiracCDF(1): Q^-=1, finite=True
+    Lambda='step_up 0.3->0.7' (left_ext=3/10), F=Bernoulli(0,1/2): Q^-=1, finite=True
+    Lambda='step_up 0.3->0.7' (left_ext=3/10), F=Uniform(0,1): Q^-=1, finite=True
+    Lambda='step_down 0.7->0.3' (left_ext=7/10), F=DiracCDF(0): Q^-=0, finite=True
+    Lambda='step_down 0.7->0.3' (left_ext=7/10), F=DiracCDF(1): Q^-=1, finite=True
+    Lambda='step_down 0.7->0.3' (left_ext=7/10), F=Bernoulli(0,1/2): Q^-=0, finite=True
+    Lambda='step_down 0.7->0.3' (left_ext=7/10), F=Uniform(0,1): Q^-=1, finite=True
+
+  --- Lambdas with liminf = 0 (Q^- may be -inf) ---
+    Lambda='zero->1 at 0' (left_ext=0), F=DiracCDF(0): Q^-=-inf, is_-inf=True
+    Lambda='zero->1 at 0' (left_ext=0), F=DiracCDF(1): Q^-=-inf, is_-inf=True
+    Lambda='zero->1 at 0' (left_ext=0), F=Bernoulli(0,1/2): Q^-=-inf, is_-inf=True
+    Lambda='zero->1 at 0' (left_ext=0), F=Uniform(0,1): Q^-=-inf, is_-inf=True
+    Lambda='zero->1/2 at 1' (left_ext=0), F=DiracCDF(0): Q^-=-inf, is_-inf=True
+    Lambda='zero->1/2 at 1' (left_ext=0), F=DiracCDF(1): Q^-=-inf, is_-inf=True
+    Lambda='zero->1/2 at 1' (left_ext=0), F=Bernoulli(0,1/2): Q^-=-inf, is_-inf=True
+    Lambda='zero->1/2 at 1' (left_ext=0), F=Uniform(0,1): Q^-=-inf, is_-inf=True
+
+  => Found Q^-=-inf case: True  (expected: True)
+
+[Lemma 2.4] Constancy: Q^-_Lambda(F_c) = Q^+_Lambda(F_c) = c for all c
+  This holds when Lambda(c) in (0,1) strictly, so F_c crosses Lambda.
+
+  Lambda = 'ConstantLambda(1/2)'
+         c      Q^-(F_c)      Q^+(F_c)     =c?
+      -1/2          -1/2          -1/2  ✓
+      -1/4          -1/4          -1/4  ✓
+         0             0             0  ✓
+       1/4           1/4           1/4  ✓
+       1/2           1/2           1/2  ✓
+       3/4           3/4           3/4  ✓
+         1             1             1  ✓
+       5/4           5/4           5/4  ✓
+       3/2           3/2           3/2  ✓
+
+  Lambda = 'step_down 0.7->0.3'
+         c      Q^-(F_c)      Q^+(F_c)     =c?
+      -1/2          -1/2          -1/2  ✓
+      -1/4          -1/4          -1/4  ✓
+         0             0             0  ✓
+       1/4           1/4           1/4  ✓
+       1/2           1/2           1/2  ✓
+       3/4           3/4           3/4  ✓
+         1             1             1  ✓
+       5/4           5/4           5/4  ✓
+       3/2           3/2           3/2  ✓
+
+
+[Lemma 2.5] Attainment: F(Q^-) >= Lambda(Q^-) iff Lambda is right-lsc
+
+  === Right-lsc Lambdas (attainment expected to hold) ===
+  Lambda='ConstantLambda(1/2)', is_right_lsc=True
+    F=DiracCDF(0): Q^-=0, attained=True
+    F=Bernoulli(0,1/2): Q^-=0, attained=True
+    F=Uniform(0,1): Q^-=1, attained=True
+    F=Discrete(-1,0,1): Q^-=0, attained=True
+  Lambda='step_up 0.3->0.7', is_right_lsc=True
+    F=DiracCDF(0): Q^-=0, attained=True
+    F=Bernoulli(0,1/2): Q^-=1, attained=True
+    F=Uniform(0,1): Q^-=1, attained=True
+    F=Discrete(-1,0,1): Q^-=0, attained=True
+  Lambda='step_down (right-lsc)', is_right_lsc=True
+    F=DiracCDF(0): Q^-=0, attained=True
+    F=Bernoulli(0,1/2): Q^-=0, attained=True
+    F=Uniform(0,1): Q^-=1, attained=True
+    F=Discrete(-1,0,1): Q^-=0, attained=True
+
+  => All right-lsc attainments hold: True
+
+  === Non-right-lsc Lambdas (attainment may fail) ===
+  Lambda='non-right-lsc: 0.8 drop to 0.3', is_right_lsc=False, N0=+inf
+    F=DiracCDF(0): Q^-=0, attained=True
+    F=Bernoulli(0,1/2): Q^-=0, attained=False
+    F=Uniform(0,1): Q^-=1, attained=True
+    F=Discrete(-1,0,1): Q^-=0, attained=False
+
+  => At least one attainment failure found: True
+
+  === N0 = inf{x: Lambda(x)=0} for test Lambdas ===
+    'ConstantLambda(1/2)': N0 = +inf
+    'step_up 0.3->0.7': N0 = +inf
+    'step_down (right-lsc)': N0 = +inf
+    'non-right-lsc: 0.8 drop to 0.3': N0 = +inf

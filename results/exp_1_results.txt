@@ -1,0 +1,75 @@
+========================================================================
+EXPERIMENT 1 — Core Computational Engine for General Lambda-Quantiles
+========================================================================
+
+[Section 1] Q^- and Q^+ for all (Lambda, F) pairs
+
+Lambda                CDF                               Q^-                   Q^+  Q^-<=Q^+
+-------------------------------------------------------------------------------------------
+constant_half         dirac_0                             0                     0  ✓
+constant_half         dirac_1                             1                     1  ✓
+constant_half         bernoulli                           0                     1  ✓
+constant_half         uniform_01                          1                     1  ✓
+constant_half         discrete_cdf                        0                     0  ✓
+two_level_step        dirac_0                             0                     0  ✓
+two_level_step        dirac_1                             1                     1  ✓
+two_level_step        bernoulli                           1                     1  ✓
+two_level_step        uniform_01                          1                     1  ✓
+two_level_step        discrete_cdf                        0                     0  ✓
+decreasing_step       dirac_0                             0                     0  ✓
+decreasing_step       dirac_1                             1                     1  ✓
+decreasing_step       bernoulli                           0                     0  ✓
+decreasing_step       uniform_01                          1                     1  ✓
+decreasing_step       discrete_cdf                        0                     0  ✓
+increasing_step       dirac_0                             0                     0  ✓
+increasing_step       dirac_1                             1                     1  ✓
+increasing_step       bernoulli                           0                     0  ✓
+increasing_step       uniform_01                          1                     1  ✓
+increasing_step       discrete_cdf                       -1                    -1  ✓
+non_monotone          dirac_0                             0                     0  ✓
+non_monotone          dirac_1                             1                     1  ✓
+non_monotone          bernoulli                           1                     1  ✓
+non_monotone          uniform_01                          1                     1  ✓
+non_monotone          discrete_cdf                        1                     1  ✓
+periodic              dirac_0                             0                     0  ✓
+periodic              dirac_1                             1                     1  ✓
+periodic              bernoulli                           0                     1  ✓
+periodic              uniform_01                          1                     1  ✓
+periodic              discrete_cdf                        0                     0  ✓
+
+=> Q^- <= Q^+ holds for ALL pairs: True
+
+[Section 2] ConstantLambda(alpha) reproduces classical quantile
+
+  dirac_0        : Q^-_Lambda=0, classical=0, match=True
+  dirac_1        : Q^-_Lambda=1, classical=1, match=True
+  bernoulli      : Q^-_Lambda=0, classical=0, match=True
+  uniform_01     : Q^-_Lambda=1, classical=1, match=True
+  discrete_cdf   : Q^-_Lambda=0, classical=0, match=True
+
+[Section 3] Property flags for each Lambda
+
+Lambda                 right_lsc     lsc   rt_cont    mono_dec     bv          tv               N0
+--------------------------------------------------------------------------------------------------
+constant_half               True    True      True        True   True           0             +inf
+two_level_step              True   False      True       False   True         2/5             +inf
+decreasing_step             True    True      True        True   True         2/5             +inf
+increasing_step             True   False      True       False   True         3/5             +inf
+non_monotone                True   False      True       False   True       11/10             +inf
+periodic                    True    True      True        True   True           0             +inf
+
+[Section 4] One-sided limit diagnostics
+
+  Lambda 'constant_half' — one-sided limit diagnostics:
+    (no breakpoints)
+  Lambda 'two_level_step' — one-sided limit diagnostics:
+    bp=0: left=3/10, at=7/10, right=7/10
+  Lambda 'decreasing_step' — one-sided limit diagnostics:
+    bp=0: left=7/10, at=3/10, right=3/10
+  Lambda 'increasing_step' — one-sided limit diagnostics:
+    bp=1/2: left=1/5, at=4/5, right=4/5
+  Lambda 'non_monotone' — one-sided limit diagnostics:
+    bp=-1: left=3/10, at=4/5, right=4/5
+    bp=1: left=4/5, at=1/5, right=1/5
+  Lambda 'periodic' — one-sided limit diagnostics:
+    (no breakpoints)

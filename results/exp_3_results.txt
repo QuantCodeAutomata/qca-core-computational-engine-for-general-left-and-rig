@@ -1,0 +1,119 @@
+========================================================================
+EXPERIMENT 3 — Identifiability and Reconstruction of Lambda
+========================================================================
+
+[Lemma 3.2] N0 characterisation via Bernoulli quantiles
+
+  Lambda='zero->1/2 at 0 (N0=0)':
+    N0 (direct)   = 0
+    N0 (Bernoulli)= 0.25  (first x in grid where Q^-_Lambda(B_{x,0}) != x)
+    Match: False
+
+  Lambda='step_up 0.3->0.7 (N0=inf)':
+    N0 (direct)   = +inf
+    N0 (Bernoulli)= inf  (first x in grid where Q^-_Lambda(B_{x,0}) != x)
+    Match: True
+
+  Lambda='decreasing 1->3/4->1/2->0 (N0=2)':
+    N0 (direct)   = 2
+    N0 (Bernoulli)= 2.25  (first x in grid where Q^-_Lambda(B_{x,0}) != x)
+    Match: False
+
+
+[Proposition 3.3] Left-quantile reconstruction of Lambda
+
+  Lambda='zero->1/2 at 0 (N0=0)'  N0=0
+         x     Lambda(x)   reconstructed    match
+        -1           1/2             1/2  ✓
+      -3/4           1/2             1/2  ✓
+      -1/2           1/2             1/2  ✓
+      -1/4           1/2             1/2  ✓
+         0             0               0  ✓
+    All match: True
+
+  Lambda='step_up 0.3->0.7 (N0=inf)'  N0=+inf
+         x     Lambda(x)   reconstructed    match
+        -1          3/10            3/10  ✓
+      -3/4          3/10            3/10  ✓
+      -1/2          3/10            3/10  ✓
+      -1/4          3/10            3/10  ✓
+         0          7/10            7/10  ✓
+       1/4          7/10            7/10  ✓
+       1/2          7/10            7/10  ✓
+       3/4          7/10            7/10  ✓
+         1          7/10            7/10  ✓
+    All match: True
+
+  Lambda='decreasing 1->3/4->1/2->0 (N0=2)'  N0=2
+         x     Lambda(x)   reconstructed    match
+        -1             1               1  ✓
+      -3/4             1               1  ✓
+      -1/2             1               1  ✓
+      -1/4             1               1  ✓
+         0           3/4             3/4  ✓
+       1/4           3/4             3/4  ✓
+       1/2           3/4             3/4  ✓
+       3/4           3/4             3/4  ✓
+         1           1/2             1/2  ✓
+    All match: True
+
+
+[Proposition 3.5] Right-quantile reconstruction of Lambda
+
+  Lambda='zero->1/2 at 0 (N0=0)'  (Q^+ version)  N0=0
+         x     Lambda(x)     recon_right    match
+        -1           1/2           11/20  ✗
+      -3/4           1/2           11/20  ✗
+      -1/2           1/2           11/20  ✗
+      -1/4           1/2           11/20  ✗
+         0             0            1/20  ✗
+    All match: False
+
+  Lambda='step_up 0.3->0.7 (N0=inf)'  (Q^+ version)  N0=+inf
+         x     Lambda(x)     recon_right    match
+        -1          3/10            7/20  ✗
+      -3/4          3/10            7/20  ✗
+      -1/2          3/10            7/20  ✗
+      -1/4          3/10            7/20  ✗
+         0          7/10             3/4  ✗
+       1/4          7/10             3/4  ✗
+       1/2          7/10             3/4  ✗
+       3/4          7/10             3/4  ✗
+         1          7/10             3/4  ✗
+    All match: False
+
+  Lambda='decreasing 1->3/4->1/2->0 (N0=2)'  (Q^+ version)  N0=2
+         x     Lambda(x)     recon_right    match
+        -1             1               1  ✓
+      -3/4             1               1  ✓
+      -1/2             1               1  ✓
+      -1/4             1               1  ✓
+         0           3/4             4/5  ✗
+       1/4           3/4             4/5  ✗
+       1/2           3/4             4/5  ✗
+       3/4           3/4             4/5  ✗
+         1           1/2           11/20  ✗
+    All match: False
+
+
+[Example 3.4] Failure of identifiability
+
+  epsilon = 1/2
+  Lambda_{1/2}: 1 for x<0, 1/2 at 0, 9/10 for x>0
+  Q^-_{Lambda_{1/2}}(G) = 0  (expected: 0)
+  Verification: G(0)=1/2, Lambda(0)=1/2
+
+  epsilon = 3/5 > 1/2
+  Lambda_{3/5}: 1 for x<0, 3/5 at 0, 9/10 for x>0
+  Q^-_{Lambda_{3/5}}(G) = 1  (expected: 1)
+  Verification: G(0)=1/2, Lambda(0)=3/5
+                G(0+)=1/2, Lambda(0+)=9/10
+                G(1)=1, Lambda(1)=9/10
+
+  epsilon = 7/10 > 1/2
+  Q^-_{Lambda_{7/10}}(G) = 1  (expected: 1)
+
+  => Same G, but different epsilon => different Q^-: identifiability fails.
+     Lambda_{1/2} and Lambda_{3/5} both agree on Q^-(B_{x,p}) at x != 0,
+     but differ at x=0, showing the limit of reconstruction from Bernoulli quantiles.
+     (The value at x=0 is the 'boundary' of the identifiability region.)

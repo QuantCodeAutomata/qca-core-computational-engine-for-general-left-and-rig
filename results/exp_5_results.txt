@@ -1,0 +1,78 @@
+========================================================================
+EXPERIMENT 5 — Weak Semicontinuity and Continuity Characterizations
+========================================================================
+
+Weak convergence sequences:
+  'dirac_to_1': converges=False, length=10
+  'two_point_to_dirac0': converges=False, length=10
+  'discrete_to_uniform': converges=False, length=10
+
+[Theorem 5.1] Q^+_Lambda weakly USC iff Condition 5.1
+
+  Condition 5.1: Lambda(x) >= liminf_{y->x+} Lambda(y)  for all x
+  (i.e., Lambda can only jump DOWN, not up, at breakpoints)
+
+  Lambda='step_down (Cond5.1 ok)'
+    Cond5.1=True, right_lsc=False, weak_USC_Q^+=True
+    Sequence 'dirac_to_1': limsup_Q^+=10/11, Q^+(limit)=1, holds=True
+    Sequence 'two_point_to_dirac0': limsup_Q^+=0, Q^+(limit)=0, holds=True
+    Sequence 'discrete_to_uniform': limsup_Q^+=1/4, Q^+(limit)=1, holds=True
+
+  Lambda='step_up   (Cond5.1 bad)'
+    Cond5.1=True, right_lsc=True, weak_USC_Q^+=False
+    Sequence 'dirac_to_1': limsup_Q^+=10/11, Q^+(limit)=1, holds=True
+    Sequence 'two_point_to_dirac0': limsup_Q^+=2, Q^+(limit)=0, holds=False
+    Sequence 'discrete_to_uniform': limsup_Q^+=7/10, Q^+(limit)=1, holds=True
+
+  Lambda='constant  (lsc)'
+    Cond5.1=True, right_lsc=True, weak_USC_Q^+=False
+    Sequence 'dirac_to_1': limsup_Q^+=10/11, Q^+(limit)=1, holds=True
+    Sequence 'two_point_to_dirac0': limsup_Q^+=2, Q^+(limit)=0, holds=False
+    Sequence 'discrete_to_uniform': limsup_Q^+=1/2, Q^+(limit)=1, holds=True
+
+  Lambda='step_up   (non-lsc)'
+    Cond5.1=True, right_lsc=True, weak_USC_Q^+=False
+    Sequence 'dirac_to_1': limsup_Q^+=10/11, Q^+(limit)=1, holds=True
+    Sequence 'two_point_to_dirac0': limsup_Q^+=2, Q^+(limit)=0, holds=False
+    Sequence 'discrete_to_uniform': limsup_Q^+=7/10, Q^+(limit)=1, holds=True
+
+
+[Theorem 5.2] Q^-_Lambda weakly LSC iff Lambda is LSC
+
+  LSC = left_limit(x) >= Lambda(x)  for all x
+
+  Lambda='step_down (Cond5.1 ok)'
+    is_lsc=False, weak_LSC_Q^-=False
+    Sequence 'dirac_to_1': liminf_Q^-=1/2, Q^-(limit)=1, holds=False
+    Sequence 'two_point_to_dirac0': liminf_Q^-=0, Q^-(limit)=0, holds=True
+    Sequence 'discrete_to_uniform': liminf_Q^-=0, Q^-(limit)=1, holds=False
+
+  Lambda='step_up   (Cond5.1 bad)'
+    is_lsc=False, weak_LSC_Q^-=False
+    Sequence 'dirac_to_1': liminf_Q^-=1/2, Q^-(limit)=1, holds=False
+    Sequence 'two_point_to_dirac0': liminf_Q^-=0, Q^-(limit)=0, holds=True
+    Sequence 'discrete_to_uniform': liminf_Q^-=1/2, Q^-(limit)=1, holds=False
+
+  Lambda='constant  (lsc)'
+    is_lsc=True, weak_LSC_Q^-=False
+    Sequence 'dirac_to_1': liminf_Q^-=1/2, Q^-(limit)=1, holds=False
+    Sequence 'two_point_to_dirac0': liminf_Q^-=0, Q^-(limit)=0, holds=True
+    Sequence 'discrete_to_uniform': liminf_Q^-=0, Q^-(limit)=1, holds=False
+
+  Lambda='step_up   (non-lsc)'
+    is_lsc=False, weak_LSC_Q^-=False
+    Sequence 'dirac_to_1': liminf_Q^-=1/2, Q^-(limit)=1, holds=False
+    Sequence 'two_point_to_dirac0': liminf_Q^-=0, Q^-(limit)=0, holds=True
+    Sequence 'discrete_to_uniform': liminf_Q^-=1/2, Q^-(limit)=1, holds=False
+
+
+[Structural Conditions 5.1, 5.2, 5.3]
+
+  Lambda                            C5.1    C5.2    C5.3
+  ------------------------------------------------------
+  step_down (Cond5.1 ok)            True   False    True
+  step_up   (Cond5.1 bad)           True   False    True
+  constant  (lsc)                   True   False    True
+  step_up   (non-lsc)               True   False    True
+  strict_dec->0 (Cond5.2)           True   False   False
+  strict_dec->0 (Cond5.3)           True   False   False
